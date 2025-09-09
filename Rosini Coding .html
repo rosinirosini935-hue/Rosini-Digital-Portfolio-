@@ -1,0 +1,139 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosini Job Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page 1 -->
+  <div id="homePage" class="page active">
+    <h1 class="glow">Hello, I am Rosini</h1>
+    <p class="glow">I am Studying BSc Computer Science</p>
+    <button id="nextBtn">View My Work</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="formPage" class="page">
+    <h2 class="glow">Job Application Form</h2>
+    <form id="jobForm">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Qualification:</label>
+      <input type="text" id="qualification" required>
+
+      <label>Contact Number:</label>
+      <input type="tel" id="contact" pattern="[0-9]{10}" placeholder="Enter 10-digit number" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Are You Interested In Additional Skill Training (Yes/No):</label>
+      <input type="text" id="training" placeholder="Yes or No" required>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="successMsg" class="hidden">
+      Your Application Submitted Successfully
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html><style>body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, pink, blue);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Pages */
+.page {
+  display: none;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  max-width: 500px;
+  width: 100%;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Glow effect */
+.glow {
+  text-shadow: 0 0 5px #ff66cc, 
+               0 0 10px #ff66cc,
+               0 0 15px #3399ff, 
+               0 0 20px #3399ff;
+}
+
+/* Button */
+button {
+  background: #ff66cc;
+  color: black;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1.1em;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #ff3399;
+  transform: scale(1.05);
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+label {
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 15px;
+  font-size: 1em;
+}
+
+/* Success message */
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #00ffcc;
+  text-align: center;
+  text-shadow: 0 0 5px #ff66cc, 0 0 10px #3399ff;
+}</style><script>// Switch to form page
+document.getElementById("nextBtn").addEventListener("click", function() {
+  document.getElementById("homePage").classList.remove("active");
+  document.getElementById("formPage").classList.add("active");
+});
+
+// Handle form submit
+document.getElementById("jobForm").addEventListener("submit", function(e) {
+  e.preventDefault(); // prevent page reload
+  document.getElementById("successMsg").classList.remove("hidden");
+  this.reset(); // clear inputs after submission
+});</script>
